@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+    content="Senna-2: Aligning VLM and End-to-End Driving Policy for Consistent Decision Making and Planning.">
+  <meta name="keywords" content="Senna2, Senna-2, Senna, VLM, Driving Policy">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Senna-2: Aligning VLM and End-to-End Driving Policy for Consistent Decision Making and Planning</title>
+
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+
+    gtag('js', new Date());
+
+    gtag('config', 'G-PYVRSFMDRL');
+  </script>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="icon" href="static/images/hust.png">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/index.js"></script>
+  <style>
+    .background-container {
+      background-color: #f0f0f0;
+      padding-top: 10px;
+      padding-bottom: 10px;
+      padding-left: 15px;
+      padding-right: 15px;
+      border-radius: 15px;
+    }
+
+    .video-container-wrapper {
+      background-color: #f0f0f0;
+      padding: 20px;
+      border-radius: 5px;
+    }
+
+    .video-container-wrapper video {
+      width: 100%;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar" role="navigation" aria-label="main navigation">
+    <div class="navbar-brand">
+      <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </a>
+    </div>
+    <div class="navbar-menu">
+      <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
+        <a class="navbar-item" href="https://github.com/Ambitious-idiot.github.io">
+          <span class="icon">
+            <i class="fas fa-home"></i>
+          </span>
+        </a>
+
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link">
+            More Research
+          </a>
+          <div class="navbar-dropdown">
+            <!-- <a class="navbar-item" href="https://hypernerf.github.io">
+            HyperNeRF
+          </a> -->
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title">Senna-2</h1>
+            <h2 class="subtitle is-5">Aligning VLM and End-to-End Driving Policy for Consistent Decision Making and
+              Planning</h2>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">
+                <a href="https://github.com/Ambitious-idiot">Yuehao Song</a><sup>1,&#x2666;</sup>,</span>
+              <span class="author-block">
+                <a href="https://github.com/outsidercsy">Shaoyu Chen</a><sup>2,&dagger;</sup>,</span>
+              <span class="author-block">
+                <a href="https://github.com/HGao-cv">Hao Gao</a><sup>1,&#x2666;</sup>,</span>
+              <span class="author-block">
+                <a href="https://stevenzzz07.github.io">Yifan Zhu</a><sup>2</sup>,</span>
+              <span class="author-block">
+                <a href="https://github.com/ninghaiywx">Weixiang Yue</a><sup>2</sup>,</span>
+              <span class="author-block">
+                <a href="https://jialv-zou.netlify.app">Jialv Zou</a><sup>1,&#x2666;</sup>,</span>
+              <span class="author-block">
+                <a href="https://github.com/rb93dett">Bo Jiang</a><sup>1,&#x2666;</sup>,</span>
+              <span class="author-block">
+                Zihao Lu<sup>2</sup>,</span>
+              <span class="author-block">
+                Yu Wang<sup>2</sup>,</span>
+              <span class="author-block">
+                <a href="https://scholar.google.com/citations?user=pCY-bikAAAAJ&hl=zh-CN">Qian
+                  Zhang</a><sup>2</sup>,</span>
+              <span class="author-block">
+                <a href="https://xwcv.github.io">Xinggang Wang</a><sup>1,&#x2709;</sup></span>
+            </div>
+
+            <div class="is-size-5 publication-authors">
+              <span class="author-block"><sup>1</sup>Huazhong University of Science & Technology,</span>
+              <span class="author-block"><sup>2</sup>Horizon Robotics</span>
+            </div>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block"><sup>&#x2666;</sup>Intern of Horizon Robotics,</span>
+              <span class="author-block"><sup>&dagger;</sup>Project Lead,</span>
+              <span class="author-block"><sup>&#x2709;</sup>Corresponding Author.</span>
+            </div>
+
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <!-- PDF Link. -->
+                <span class="link-block">
+                  <a href="" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="fas fa-file-pdf"></i>
+                    </span>
+                    <span>Paper</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="ai ai-arxiv"></i>
+                    </span>
+                    <span>arXiv</span>
+                  </a>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <p class="subtitle is-4" style="margin-top: -6.5rem;"></p>
+
+  <section class="section">
+    <div class="container is-max-desktop">
+      <!-- Abstract. -->
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>
+              Vision-language models (VLM) enhance the planning capability of end-to-end (E2E) driving policy by
+              leveraging high-level semantic reasoning.
+              However, existing approaches often overlook the dual-system consistency between VLM's high-level decision
+              and E2E's low-level planning.
+              As a result, the generated trajectories may misalign with the intended driving decisions, leading to
+              weakened top-down guidance and decision-following ability of the system.
+            </p>
+            <p>
+              To address this issue, we propose <span class="dnerf">Senna-2</span>, an advanced VLM-E2E driving policy
+              that <b>explicitly aligns the two systems for consistent decision-making and planning</b>.
+              Our method follows a consistency-oriented three-stage training paradigm.
+              In the first stage, we conduct driving pre-training to achieve preliminary decision-making and planning,
+              with a decision adapter transmitting VLM decisions to E2E policy in the form of implicit embeddings.
+              In the second stage, we align the VLM and the E2E policy in an open-loop setting.
+              In the third stage, we perform closed-loop alignment via bottom-up Hierarchical Reinforcement Learning in
+              3DGS environments to reinforce the safety and efficiency.
+            </p>
+            <p>
+              Extensive experiments demonstrate that <span class="dnerf">Senna-2</span> achieves superior dual-system
+              consistency and significantly enhances driving safety in both open-loop and closed-loop settings.
+            </p>
+            <img src="./static/images/teaser.jpg">
+          </div>
+        </div>
+      </div>
+      <!--/ Abstract. -->
+
+      <p class="subtitle is-4" style="margin-top: -3rem;"></p>
+
+      <!--/ Framework. -->
+      <section class="section">
+        <div class="container is-max-desktop">
+          <h2 class="title is-2">Framework</h2>
+          <img src="./static/images/framework.jpg">
+          <div class="content has-text-justified">
+            We perform a consistency-oriented three-stage training paradigm, including driving pre-training, open-loop
+            alignment, and closed-loop alignment with Hierarchical Reinforced Learning (HRL).
+          </div>
+        </div>
+      </section>
+      <!--/ Framework. -->
+
+      <p class="subtitle is-4" style="margin-top: -4rem;"></p>
+
+      <!-- Visualizations. -->
+      <section class="section">
+        <div class="container is-max-desktop">
+          <h2 class="title is-2">Senna vs Senna-2: Closed-Loop Comparison</h2>
+          <div class="columns">
+            <div class="column has-text-centered">
+              <p class="is-size-4 has-text-grey-dark" style="font-style: italic;">
+                <em>
+                  Left: <strong>Senna</strong>
+                </em>
+              </p>
+            </div>
+            <div class="column has-text-centered">
+              <p class="is-size-4 has-text-grey-dark" style="font-style: italic;">
+                <em>
+                  Right: <strong>Senna-2</strong>
+                </em>
+              </p>
+            </div>
+          </div>
+        </div>
+        <p class="subtitle is-4" style="margin-top: 0.1rem;"></p>
+        <div class="container background-container">
+          <p class="title is-5 has-text-centered">Clip 1 : Following and Stop</p>
+          <div class="columns is-multiline is-variable is-2 is-centered">
+            <div class="column has-text-centered">
+              <div class="content">
+                <p><strong>Senna</strong>: Collision with the front vehicle.</p>
+                <video class="video-container" autoplay controls muted loop playsinline>
+                  <source src="./static/videos/event0/senna.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+            <div class="column has-text-centered">
+              <div class="content">
+                <p><strong>Senna-2</strong>: Success.</p>
+                <video class="video-container" autoplay controls muted loop playsinline>
+                  <source src="./static/videos/event0/senna2.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="subtitle is-4" style="margin-top: 0.1rem;"></p>
+        <div class="container background-container">
+          <p class="title is-5 has-text-centered">Clip 2 : Ego Cutin</p>
+          <div class="columns is-multiline is-variable is-2 is-centered">
+            <div class="column has-text-centered">
+              <div class="content">
+                <p><strong>Senna</strong>: Collision with the bus.</p>
+                <video class="video-container" autoplay controls muted loop playsinline>
+                  <source src="./static/videos/event1/senna.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+            <div class="column has-text-centered">
+              <div class="content">
+                <p><strong>Senna-2</strong>: Success.</p>
+                <video class="video-container" autoplay controls muted loop playsinline>
+                  <source src="./static/videos/event1/senna2.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="subtitle is-4" style="margin-top: 0.1rem;"></p>
+        <div class="container background-container">
+          <p class="title is-5 has-text-centered">Clip 3 : Cutin</p>
+          <div class="columns is-multiline is-variable is-2 is-centered">
+            <div class="column has-text-centered">
+              <div class="content">
+                <p><strong>Senna</strong>: Collision with another vehicle.</p>
+                <video class="video-container" autoplay controls muted loop playsinline>
+                  <source src="./static/videos/event2/senna.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+            <div class="column has-text-centered">
+              <div class="content">
+                <p><strong>Senna-2</strong>: Success.</p>
+                <video class="video-container" autoplay controls muted loop playsinline>
+                  <source src="./static/videos/event2/senna2.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="subtitle is-4" style="margin-top: 0.1rem;"></p>
+        <div class="container background-container">
+          <p class="title is-5 has-text-centered">Clip 4 : Cutin</p>
+          <div class="columns is-multiline is-variable is-2 is-centered">
+            <div class="column has-text-centered">
+              <div class="content">
+                <p><strong>Senna</strong>: Collision with another vehicle.</p>
+                <video class="video-container" autoplay controls muted loop playsinline>
+                  <source src="./static/videos/event3/senna.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+            <div class="column has-text-centered">
+              <div class="content">
+                <p><strong>Senna-2</strong>: Success.</p>
+                <video class="video-container" autoplay controls muted loop playsinline>
+                  <source src="./static/videos/event3/senna2.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="subtitle is-4" style="margin-top: 0.1rem;"></p>
+        <div class="container background-container">
+          <p class="title is-5 has-text-centered">Clip 5 : Right Turn; Yield to Cyclists</p>
+          <div class="columns is-multiline is-variable is-2 is-centered">
+            <div class="column has-text-centered">
+              <div class="content">
+                <p><strong>Senna</strong>: Collision with the cyclist.</p>
+                <video class="video-container" autoplay controls muted loop playsinline>
+                  <source src="./static/videos/event4/senna.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+            <div class="column has-text-centered">
+              <div class="content">
+                <p><strong>Senna-2</strong>: Success.</p>
+                <video class="video-container" autoplay controls muted loop playsinline>
+                  <source src="./static/videos/event4/senna2.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="subtitle is-4" style="margin-top: 0.1rem;"></p>
+        <div class="container background-container">
+          <p class="title is-5 has-text-centered">Clip 6 : Lane Change</p>
+          <div class="columns is-multiline is-variable is-2 is-centered">
+            <div class="column has-text-centered">
+              <div class="content">
+                <p><strong>Senna</strong>: Straddling Lanes.</p>
+                <video class="video-container" autoplay controls muted loop playsinline>
+                  <source src="./static/videos/event5/senna.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+            <div class="column has-text-centered">
+              <div class="content">
+                <p><strong>Senna-2</strong>: Success.</p>
+                <video class="video-container" autoplay controls muted loop playsinline>
+                  <source src="./static/videos/event5/senna2.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="subtitle is-4" style="margin-top: 0.1rem;"></p>
+        <div class="container background-container">
+          <p class="title is-5 has-text-centered">Clip 7 : Aborted Lane Change</p>
+          <div class="columns is-multiline is-variable is-2 is-centered">
+            <div class="column has-text-centered">
+              <div class="content">
+                <p><strong>Senna</strong>: Collision with the rear vehicle.</p>
+                <video class="video-container" autoplay controls muted loop playsinline>
+                  <source src="./static/videos/event6/senna.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+            <div class="column has-text-centered">
+              <div class="content">
+                <p><strong>Senna-2</strong>: Success.</p>
+                <video class="video-container" autoplay controls muted loop playsinline>
+                  <source src="./static/videos/event6/senna2.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Visualizations. -->
+
+      <!-- Concurrent Work. -->
+      <div class="columns is-centered">
+        <div class="column is-full-width">
+          <h2 class="title is-3">Acknowledgements</h2>
+
+          <div class="content has-text-justified">
+            <p>
+              <span class="dnerf">Senna-2</span> is built upon several previous works:
+            </p>
+            <p>
+              <a href="https://github.com/hustvl/Senna">Senna</a> introduces the initial framework for bridging VLMs
+              and
+              E2E driving policies,
+              which we extend and improve in this work.
+            </p>
+            <p>
+              <a href="https://github.com/QwenLM/Qwen3-VL">QwenVL series</a> provides a high-performance
+              vision-language
+              model that serves as the backbone for high-level decision making.
+            </p>
+            <p>
+              <a herf="https://github.com/hustvl/VAD">VAD series</a>, <a
+                href="https://github.com/hustvl/DiffusionDrive">DiffusionDrive</a> and <a
+                href="https://github.com/Duckyee728/ResAD-released">ResAD</a>
+              offer robust E2E driving policy frameworks that we build upon for low-level planning.
+            </p>
+            <p>
+              <a href="https://github.com/hustvl/RAD">RAD</a> provides a strong training framework for closed-loop
+              driving policy optimization.
+            </p>
+          </div>
+        </div>
+      </div>
+      <!--/ Concurrent Work. -->
+    </div>
+  </section>
+
+  <p class="subtitle is-4" style="margin-top: -6rem;"></p>
+
+  <section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <h2 class="title">citation</h2>
+      <pre><code></code></pre>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="content has-text-centered">
+        <a class="icon-link" href="">
+          <i class="fas fa-file-pdf"></i>
+        </a>
+        <a class="icon-link" href="https://github.com/Ambitious-idiot" class="external-link" disabled>
+          <i class="fab fa-github"></i>
+        </a>
+      </div>
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content">
+            <p>
+              This website is licensed under a <a rel="license"
+                href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
+                Commons Attribution-ShareAlike 4.0 International License</a>.
+            </p>
+            <p>
+              The source code is borrowed from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>.
+              We thank the authors for sharing the templates.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>
